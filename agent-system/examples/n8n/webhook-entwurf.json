@@ -1,0 +1,67 @@
+{
+  "name": "Entwurf vom Lern-Agenten holen",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "11111111-1111-4111-8111-111111111111",
+      "name": "Manuell starten",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8787/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"agent\":\"content_draft\",\"task\":\"Schreibe einen kurzen Entwurf über mein Thema. Bitte noch nicht veröffentlichen.\"}"
+      },
+      "id": "22222222-2222-4222-8222-222222222222",
+      "name": "Agenten fragen",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 300]
+    },
+    {
+      "parameters": {},
+      "id": "33333333-3333-4333-8333-333333333333",
+      "name": "Mensch liest den Entwurf",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [800, 300]
+    }
+  ],
+  "connections": {
+    "Manuell starten": {
+      "main": [
+        [
+          {
+            "node": "Agenten fragen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agenten fragen": {
+      "main": [
+        [
+          {
+            "node": "Mensch liest den Entwurf",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}
