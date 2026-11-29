@@ -1,0 +1,9 @@
+{
+  "framework": null,
+  "buildCommand": "npm ci --prefix web && npm run build --prefix web",
+  "outputDirectory": "web/dist",
+  "rewrites": [
+    { "source": "/links", "destination": "/index.html" },
+    { "source": "/links/", "destination": "/index.html" }
+  ]
+}
