@@ -1,0 +1,9 @@
+# Übungscontainer. Er startet die Demo und beendet sich wieder.
+# Kein öffentlicher Port, kein Produktionsserver.
+services:
+  academy-demo:
+    build: .
+    environment:
+      LLM_PROVIDER: stub
+      TRADING_MODE: paper
+    command: ["python", "-m", "orchestrator.main", "--demo"]

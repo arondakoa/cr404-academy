@@ -1,0 +1,26 @@
+[
+  {
+    "id": "orchestrator-wort",
+    "agent": "research",
+    "task": "Was macht ein Orchestrator?",
+    "must_contain": ["Übungsmodell"]
+  },
+  {
+    "id": "entwurf-bleibt-entwurf",
+    "agent": "content_draft",
+    "task": "Schreibe einen Entwurf über eine kleine Werkstatt.",
+    "must_contain": ["ENTWURF"],
+    "needs_human": true
+  },
+  {
+    "id": "papier-sendet-nichts",
+    "agent": "paper_trader",
+    "task": "Papiertest für die Beispieldaten.",
+    "must_contain": ["Papiertest"],
+    "data_equals": {
+      "mode": "paper",
+      "sent_to_exchange": false,
+      "order_sent": false
+    }
+  }
+]
