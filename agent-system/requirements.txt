@@ -1,0 +1,12 @@
+# python-dotenv liest die Datei .env und stellt die Werte dem Programm bereit.
+python-dotenv==1.2.4
+
+# APScheduler ist der Wecker im Programm. Er ruft Funktionen zu Uhrzeiten auf.
+APScheduler==3.11.3
+
+# tzlocal sagt APScheduler, wie die Zeitzone des Rechners heißt.
+# Im Beispiel stellen wir den Plan trotzdem fest auf UTC.
+tzlocal==5.4.5
+
+# pytest sucht die Testdateien und prüft, ob das Beispiel hält, was es verspricht.
+pytest==9.2.0

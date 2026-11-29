@@ -1,0 +1,1 @@
+"""Koordination der Beispiel-Agenten."""
