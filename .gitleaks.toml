@@ -1,0 +1,4 @@
+title = "cr404-nexus-academy"
+
+[extend]
+useDefault = true
