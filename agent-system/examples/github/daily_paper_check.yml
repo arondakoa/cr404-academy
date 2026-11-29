@@ -1,0 +1,36 @@
+# Beispiel, noch nicht aktiv.
+# Kopiere die Datei erst nach .github/workflows/, wenn du den Zeitplan willst.
+# Der Lauf nutzt das Übungsmodell und den Papiertest. Es wird kein Auftrag gesendet.
+
+name: Daily paper check
+on:
+  workflow_dispatch:
+  schedule:
+    # 07:30 Uhr UTC. GitHub rechnet Zeitpläne in UTC, nicht in deiner Ortszeit.
+    - cron: "30 7 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Repository holen
+        uses: actions/checkout@v5
+
+      - name: Python bereitstellen
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Pakete installieren
+        run: python -m pip install -r agent-system/requirements.txt
+
+      - name: Papiertest
+        working-directory: agent-system
+        env:
+          LLM_PROVIDER: stub
+          TRADING_MODE: paper
+        run: python -m orchestrator.main --agent paper_trader --task "Täglicher Papiertest mit den Beispieldaten."
